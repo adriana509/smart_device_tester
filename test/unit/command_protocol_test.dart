@@ -2,19 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_device_tester/command_protocol.dart';
 
 void main() {
-  late CommandProtocol protocol;
+  late CommandProtocol command;
 
   setUp(() {
-    protocol = CommandProtocol();
+    command = CommandProtocol();
   });
 
-  test('should create command correctly', () {
-    final command = protocol.createCommand('TURN_ON', 10 as String);
-    expect(command, 'TURN_ON:10');
+  test('should create command correctly with int', () {
+    expect(command.createCommand('LED', 1), 'LED:1');
   });
 
-  test('should create command with string data', () {
-    final command = protocol.createCommand('SET_MODE', 'AUTO');
-    expect(command, 'SET_MODE:AUTO');
+  test('should create command correctly with string', () {
+    expect(command.createCommand('LED', 'ON'), 'LED:ON');
   });
 }
